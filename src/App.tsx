@@ -7,10 +7,13 @@ import LoginPage from './pages/mobile/LoginPage';
 import HomePage from './pages/mobile/HomePage';
 import PunchPage from './pages/mobile/PunchPage';
 import MobileRecordsPage from './pages/mobile/RecordsPage';
+import PunchSuccessPage from './pages/mobile/PunchSuccessPage';
+import RecordDetailPage from './pages/mobile/RecordDetailPage';
 
 import SitesPage from './pages/admin/SitesPage';
 import SiteFormPage from './pages/admin/SiteFormPage';
 import RulesPage from './pages/admin/RulesPage';
+import RuleFormPage from './pages/admin/RuleFormPage';
 import AdminRecordsPage from './pages/admin/RecordsPage';
 import AttemptLogsPage from './pages/admin/AttemptLogsPage';
 import DevicesPage from './pages/admin/DevicesPage';
@@ -26,6 +29,8 @@ export default function App() {
 
           {/* 移动端路由 */}
           <Route path="/mobile/login" element={<LoginPage />} />
+          <Route path="/mobile/punch/success" element={<PunchSuccessPage />} />
+          <Route path="/mobile/records/:id" element={<RecordDetailPage />} />
           <Route path="/mobile" element={<MobileLayout />}>
             <Route path="home" element={<HomePage />} />
             <Route path="punch" element={<PunchPage />} />
@@ -38,6 +43,8 @@ export default function App() {
             <Route path="sites/new" element={<SiteFormPage />} />
             <Route path="sites/:id/edit" element={<SiteFormPage />} />
             <Route path="rules" element={<RulesPage />} />
+            <Route path="rules/new" element={<RuleFormPage />} />
+            <Route path="rules/:id/edit" element={<RuleFormPage />} />
             <Route path="records" element={<AdminRecordsPage />} />
             <Route path="attempt-logs" element={<AttemptLogsPage />} />
             <Route path="devices" element={<DevicesPage />} />

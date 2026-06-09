@@ -4,7 +4,6 @@ import type {
   Team,
   AttendanceGroup,
   Site,
-  PunchRule,
   PunchRecord,
   AttemptLog,
   AttendanceException,
@@ -49,7 +48,7 @@ export const employees: Employee[] = [
     teamId: 'team-2',
     attendanceGroupId: 'ag-1',
     phone: '13800002222',
-    hasMobilePunch: true,
+    hasMobilePunch: false,
   },
   {
     id: 'emp-3',
@@ -120,37 +119,6 @@ export const sites: Site[] = [
     effectiveDate: '2026-01-01',
     expirationDate: '2026-12-31',
     status: 'disabled',
-  },
-];
-
-// ========== 移动打卡规则 ==========
-export const punchRules: PunchRule[] = [
-  {
-    id: 'rule-1',
-    name: '总部上下班打卡',
-    siteIds: ['site-1'],
-    attendanceGroupIds: ['ag-1'],
-    allowedTimeStart: '07:00',
-    allowedTimeEnd: '22:00',
-    maxDistance: 300,
-  },
-  {
-    id: 'rule-2',
-    name: '研发中心弹性打卡',
-    siteIds: ['site-2'],
-    attendanceGroupIds: ['ag-1', 'ag-2'],
-    allowedTimeStart: '06:00',
-    allowedTimeEnd: '23:59',
-    maxDistance: 500,
-  },
-  {
-    id: 'rule-3',
-    name: '上海分公司打卡',
-    siteIds: ['site-3'],
-    attendanceGroupIds: ['ag-2'],
-    allowedTimeStart: '08:00',
-    allowedTimeEnd: '20:00',
-    maxDistance: 200,
   },
 ];
 

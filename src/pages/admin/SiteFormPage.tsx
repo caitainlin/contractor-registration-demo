@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   Form,
@@ -43,19 +43,23 @@ export default function SiteFormPage() {
   const { id } = useParams<{ id: string }>();
   const isEdit = Boolean(id);
   const [form] = Form.useForm<SiteFormValues>();
-  const [notFound, setNotFound] = useState(false);
   const [loading, setLoading] = useState(false);
 
   // 监听允许半径，用于联动校验最大定位误差
   const watchedRadius = Form.useWatch('radius', form);
 
+  // 编辑模式下检查场地是否存在（同步计算）
+  const notFound = useMemo(() => {
+    if (isEdit && id) {
+      return !getSiteById(id);
+    }
+    return false;
+  }, [isEdit, id]);
+
   useEffect(() => {
     if (isEdit && id) {
       const site = getSiteById(id);
-      if (!site) {
-        setNotFound(true);
-        return;
-      }
+      if (!site) return;
       form.setFieldsValue({
         name: site.name,
         address: site.address,

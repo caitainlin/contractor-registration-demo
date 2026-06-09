@@ -46,14 +46,31 @@ export interface Site {
 }
 
 // ========== 移动打卡规则 ==========
+export type RuleStatus = 'enabled' | 'disabled';
+
 export interface PunchRule {
   id: string;
   name: string;
-  siteIds: string[];
+  /** 适用部门 */
+  departmentIds: string[];
+  /** 适用班组 */
+  teamIds: string[];
+  /** 适用具体员工 */
+  employeeIds: string[];
+  /** 关联考勤组 */
   attendanceGroupIds: string[];
-  allowedTimeStart: string;
-  allowedTimeEnd: string;
-  maxDistance: number;
+  /** 允许打卡场地 */
+  siteIds: string[];
+  /** 生效日期 */
+  effectiveDate: string;
+  /** 失效日期 */
+  expirationDate: string;
+  /** 强制实时自拍（固定 true） */
+  forceRealTimeSelfie: true;
+  /** 允许离线补传（固定 false） */
+  allowOfflineUpload: false;
+  /** 启用/停用 */
+  status: RuleStatus;
 }
 
 // ========== 成功打卡记录 ==========

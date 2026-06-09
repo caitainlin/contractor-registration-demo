@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { List, Tag, Button } from 'antd-mobile';
 import { useAuth } from '../../store/useAuth';
-import { getRecordsByEmployeeId, getSiteById } from '../../mock/data';
+import { getRecordsByEmployeeId } from '../../lib/mobile-punch/punchStorage';
 import styles from './RecordsPage.module.css';
 
 export default function RecordsPage() {
@@ -26,9 +26,7 @@ export default function RecordsPage() {
     );
   }
 
-  const records = getRecordsByEmployeeId(currentEmployee.id).sort(
-    (a, b) => new Date(b.time).getTime() - new Date(a.time).getTime()
-  );
+  const records = getRecordsByEmployeeId(currentEmployee.id);
 
   return (
     <div className="mobile-page">
@@ -43,28 +41,28 @@ export default function RecordsPage() {
         </div>
       ) : (
         <List className={styles.list}>
-          {records.map((rec) => {
-            const site = getSiteById(rec.siteId);
-            return (
-              <List.Item
-                key={rec.id}
-                prefix={
-                  <Tag color={rec.type === 'in' ? 'primary' : 'success'} fill="outline">
-                    {rec.type === 'in' ? '上班' : '下班'}
-                  </Tag>
-                }
-                description={
-                  <div className={styles.itemDesc}>
-                    <div>{site?.name ?? rec.siteId}</div>
-                    <div>{rec.location}</div>
-                    <div className={styles.device}>{rec.deviceInfo}</div>
+          {records.map((rec) => (
+            <List.Item
+              key={rec.id}
+              prefix={
+                <Tag color={rec.type === 'in' ? 'primary' : 'success'} fill="outline">
+                  {rec.type === 'in' ? '签到' : '签退'}
+                </Tag>
+              }
+              description={
+                <div className={styles.itemDesc}>
+                  <div>{rec.siteName}</div>
+                  <div>
+                    距离 {rec.distance} 米 · 精度 {rec.accuracy} 米
                   </div>
-                }
-              >
-                <span className={styles.itemTime}>{rec.time}</span>
-              </List.Item>
-            );
-          })}
+                </div>
+              }
+              onClick={() => navigate(`/mobile/records/${rec.id}`)}
+              clickable
+            >
+              <span className={styles.itemTime}>{rec.serverTime}</span>
+            </List.Item>
+          ))}
         </List>
       )}
     </div>

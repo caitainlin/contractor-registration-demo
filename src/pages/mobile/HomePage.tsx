@@ -5,7 +5,7 @@ import { getDepartmentById, getTeamById, getAttendanceGroupById } from '../../mo
 import styles from './HomePage.module.css';
 
 export default function HomePage() {
-  const { currentEmployee } = useAuth();
+  const { currentEmployee, setCurrentEmployee } = useAuth();
   const navigate = useNavigate();
 
   if (!currentEmployee) {
@@ -76,6 +76,17 @@ export default function HomePage() {
           onClick={() => navigate('/mobile/punch')}
         >
           {currentEmployee.hasMobilePunch ? '去打卡' : '未开通打卡权限'}
+        </Button>
+        <Button
+          block
+          size="large"
+          style={{ marginTop: 12 }}
+          onClick={() => {
+            setCurrentEmployee(null);
+            navigate('/mobile/login', { replace: true });
+          }}
+        >
+          退出登录
         </Button>
       </div>
     </div>
