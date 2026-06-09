@@ -97,6 +97,12 @@ ol {
   color: var(--color-text-muted);
 }
 
+/* ========== 场地管理：停用行样式 ========== */
+.site-row--disabled {
+  background-color: #fafafa;
+  color: #999;
+}
+
 /* ========== 页面标题 ========== */
 .page-title {
   font-size: 18px;

@@ -9,6 +9,7 @@ import PunchPage from './pages/mobile/PunchPage';
 import MobileRecordsPage from './pages/mobile/RecordsPage';
 
 import SitesPage from './pages/admin/SitesPage';
+import SiteFormPage from './pages/admin/SiteFormPage';
 import RulesPage from './pages/admin/RulesPage';
 import AdminRecordsPage from './pages/admin/RecordsPage';
 import AttemptLogsPage from './pages/admin/AttemptLogsPage';
@@ -34,6 +35,8 @@ export default function App() {
           {/* PC 管理后台路由 */}
           <Route path="/admin" element={<AdminLayout />}>
             <Route path="sites" element={<SitesPage />} />
+            <Route path="sites/new" element={<SiteFormPage />} />
+            <Route path="sites/:id/edit" element={<SiteFormPage />} />
             <Route path="rules" element={<RulesPage />} />
             <Route path="records" element={<AdminRecordsPage />} />
             <Route path="attempt-logs" element={<AttemptLogsPage />} />

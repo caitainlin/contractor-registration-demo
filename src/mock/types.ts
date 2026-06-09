@@ -29,13 +29,20 @@ export interface AttendanceGroup {
 }
 
 // ========== 场地 ==========
+export type SiteStatus = 'enabled' | 'disabled';
+
 export interface Site {
   id: string;
   name: string;
   address: string;
-  radius: number;
   lat: number;
   lng: number;
+  radius: number;
+  maxLocationError: number;
+  manager: string;
+  effectiveDate: string;
+  expirationDate: string;
+  status: SiteStatus;
 }
 
 // ========== 移动打卡规则 ==========
