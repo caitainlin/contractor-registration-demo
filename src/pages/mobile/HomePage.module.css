@@ -1,0 +1,67 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 16px;
+  background: #fff;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #1677ff;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.headerInfo {
+  flex: 1;
+}
+
+.headerName {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.headerMeta {
+  font-size: 13px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.permissionCard {
+  margin: 12px;
+}
+
+.permissionRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.permissionRow:last-child {
+  border-bottom: none;
+}
+
+.permissionLabel {
+  font-size: 14px;
+  color: #666;
+}
+
+.permissionValue {
+  font-size: 14px;
+  color: #333;
+}
+
+.actions {
+  padding: 20px 16px;
+}
